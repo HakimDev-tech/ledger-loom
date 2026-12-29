@@ -99,7 +99,7 @@ export function ConsultationForm() {
           />
         </div>
 
-        <div className="field">
+        <div className="field field-full">
           <label htmlFor="profile">Business profile</label>
           <select
             id="profile"
@@ -113,7 +113,7 @@ export function ConsultationForm() {
           </select>
         </div>
 
-        <div className="field">
+        <div className="field field-full">
           <label htmlFor="volume">Approximate monthly volume</label>
           <select
             id="volume"
