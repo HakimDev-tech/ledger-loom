@@ -1,4 +1,4 @@
-export const SITE_URL = "https://ledger-loom-abdelhakimkoumad-5510s-projects.vercel.app";
+export const SITE_URL = "https://ledger-loom-brown.vercel.app";
 export const SITE_HOSTNAME = new URL(SITE_URL).hostname;
 export const SITE_NAME = "Ledger & Loom";
 export const SITE_TAGLINE = "Quiet clarity for your monthly numbers.";
