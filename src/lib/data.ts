@@ -1,120 +1,171 @@
-export const accountingServices = [
+export interface AccountingService {
+  slug: string;
+  code: string;
+  title: string;
+  summary: string;
+  cadence: string;
+  deliverables: string[];
+}
+
+export interface ClientProfile {
+  slug: string;
+  title: string;
+  fit: string;
+  description: string;
+  needs: string[];
+}
+
+export interface OnboardingStep {
+  step: string;
+  title: string;
+  description: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const accountingServices: AccountingService[] = [
   {
-    code: "01",
-    id: "bookkeeping",
+    slug: "bookkeeping",
+    code: "LL-01",
     title: "Monthly Bookkeeping",
-    tagline: "Reconciled ledgers, steady cadence",
-    description:
-      "Consistent transaction categorization, bank and card reconciliations, and clean chart-of-accounts discipline every single month.",
-    points: [
-      "Monthly bank, credit & payment-processor reconciliation",
-      "Consistent expense categorization & memo notes",
-      "Catch-up / cleanup scoping for backlogged periods",
+    summary:
+      "Accurate transaction coding, bank and card reconciliations, and clean chart-of-accounts discipline every month.",
+    cadence: "Monthly close",
+    deliverables: [
+      "Bank, credit card, and payment-processor reconciliation",
+      "Consistent expense and revenue categorization",
+      "Short closing checklist flagging missing receipts",
     ],
   },
   {
-    code: "02",
-    id: "financial-reporting",
+    slug: "financial-reporting",
+    code: "LL-02",
     title: "Financial Reporting",
-    tagline: "Plain-language owner summaries",
-    description:
-      "Profit & loss, balance sheet, and cash-flow views packaged with a concise executive note highlighting what changed and why.",
-    points: [
-      "Monthly P&L, balance sheet & trailing cash trend",
-      "Department, retainer, or project margin tagging",
-      "Short written walkthrough without spreadsheet jargon",
+    summary:
+      "Readable profit-and-loss, balance sheet, and cash-flow summaries built for founders and operators—not just spreadsheets.",
+    cadence: "Monthly or quarterly",
+    deliverables: [
+      "Executive P&L and balance sheet summary",
+      "Plain-language variance notes on key categories",
+      "Cash runway and expense-trend snapshots",
     ],
   },
   {
-    code: "03",
-    id: "tax-preparation",
-    title: "Tax-Prep Coordination",
-    tagline: "Organized year-end handover",
-    description:
-      "Structured document checklists and clean year-end packages prepared so your licensed tax professional can file efficiently. (No regulated tax-filing license is claimed in this concept.)",
-    points: [
-      "Quarterly estimated-document reminders & folder hygiene",
-      "Contractor 1099/vendor summary prep checklist",
-      "Direct coordination package for your external CPA/tax advisor",
+    slug: "tax-preparation",
+    code: "LL-03",
+    title: "Year-End Tax-Ready Books",
+    summary:
+      "Structured documentation and reconciled annual ledgers prepared cleanly for review with your licensed CPA or tax advisor.",
+    cadence: "Quarterly & annual",
+    deliverables: [
+      "Reconciled year-end trial balance package",
+      "Organized supporting-document checklist",
+      "Clear handoff notes for external tax filing",
     ],
   },
   {
-    code: "04",
-    id: "payroll-support",
-    title: "Payroll Support",
-    tagline: "Reliable pay-cycle administration",
-    description:
-      "Ongoing bookkeeping alignment for payroll runs, owner draws, benefit deductions, and clear labor-cost visibility.",
-    points: [
-      "Payroll journal entry reconciliation & liability checks",
-      "Contractor vs. payroll categorization review",
-      "Clean alignment with your chosen payroll platform",
+    slug: "payroll-support",
+    code: "LL-04",
+    title: "Payroll & Vendor Support",
+    summary:
+      "Reliable ledger tracking for payroll runs, contractor payments, and recurring supplier bills so cash obligations stay visible.",
+    cadence: "Bi-weekly / monthly",
+    deliverables: [
+      "Payroll journal entry reconciliation",
+      "Contractor payment categorization logs",
+      "Upcoming bill and receivable tracking summaries",
     ],
   },
 ];
 
-export const clientProfiles = [
+export const clientProfiles: ClientProfile[] = [
   {
-    label: "Consultancies & Studios",
-    title: "Independent service businesses",
-    summary:
-      "Founders balancing client retainers, contractor invoices, and project cash flow who want predictable monthly closes.",
-    needs: ["Retainer tracking", "Contractor cost clarity", "Clean quarterly packs"],
+    slug: "consultancies",
+    title: "Consultancies & Creative Studios",
+    fit: "2–25 person service firms",
+    description:
+      "Clean retainer tracking, project expense separation, and predictable monthly reporting without hiring an internal controller.",
+    needs: [
+      "Project- or client-level revenue clarity",
+      "Software and contractor spend oversight",
+      "Reliable monthly close for partner reviews",
+    ],
   },
   {
-    label: "Small Operating Teams",
-    title: "Growing SMEs (5–40 staff)",
-    summary:
-      "Owners outgrowing DIY spreadsheets who need reliable monthly reporting, payroll alignment, and clean audit trails.",
-    needs: ["Multi-account reconciliation", "Department margins", "Year-end readiness"],
+    slug: "operating-teams",
+    title: "Small Operating Teams",
+    fit: "Local & multi-unit operators",
+    description:
+      "Structured reconciliations, vendor bill visibility, and repeatable documentation rhythms for busy business owners.",
+    needs: [
+      "Separated operating vs. reserve accounts",
+      "Monthly cash-flow summaries in plain English",
+      "Organized year-end handoff for tax advisors",
+    ],
   },
   {
-    label: "Digital & B2B Founders",
-    title: "Online & software operators",
-    summary:
-      "Businesses reconciling Stripe, multi-currency payouts, SaaS subscriptions, and deferred revenue patterns.",
-    needs: ["Processor payout matching", "Burn & runway notes", "Board-ready summaries"],
+    slug: "b2b-founders",
+    title: "Digital & B2B Founders",
+    fit: "SaaS, e-commerce & product teams",
+    description:
+      "Consistent accrual-minded habits, clean payment-processor payouts, and board-ready financial summaries.",
+    needs: [
+      "Processor fee and payout reconciliation",
+      "Recurring revenue vs. one-off service splits",
+      "Quarterly variance snapshots for planning",
+    ],
   },
 ];
 
-export const onboardingSteps = [
+export const onboardingSteps: OnboardingStep[] = [
   {
     step: "01",
     title: "Discovery Brief",
-    detail: "Share your entity type, transaction volume, tools, and reporting priorities.",
+    description:
+      "Outline your business model, approximate monthly transaction volume, and reporting priorities in a structured brief.",
   },
   {
     step: "02",
-    title: "Ledger Review",
-    detail: "Assess existing accounts, chart-of-accounts structure, and any catch-up needs.",
+    title: "Chart & Ledger Review",
+    description:
+      "Review existing accounts, bank feeds, and recurring categories to spot cleanup priorities early.",
   },
   {
     step: "03",
-    title: "System Setup",
-    detail: "Standardize naming rules, document folders, and monthly close checklists.",
+    title: "Clean Baseline Setup",
+    description:
+      "Align naming conventions, reconciliation checklists, and closing dates so every future month follows one rhythm.",
   },
   {
     step: "04",
     title: "Monthly Cadence",
-    detail: "Predictable reconciliation, owner summary, and asynchronous Q&A every month.",
+    description:
+      "Deliver consistent monthly closes paired with concise notes summarizing what changed and what needs attention.",
   },
 ];
 
-export const faqItems = [
+export const faqItems: FaqItem[] = [
   {
-    q: "Are you a licensed CPA or tax-filing firm?",
-    a: "Ledger & Loom is a fictional concept website by HK Labs. In this demo, tax preparation refers to bookkeeping organization and year-end coordination alongside a licensed external tax advisor.",
+    question: "Does Ledger & Loom claim CPA licensing or legal tax advice?",
+    answer:
+      "No. This is an independent concept demonstration created by HK Labs. No real CPA license, audit authority, or legal tax advisory service is claimed.",
   },
   {
-    q: "Which accounting platforms do you typically support?",
-    a: "Modern engagements commonly pair with cloud ledgers such as Xero or QuickBooks Online plus structured document storage. Final stack compatibility is confirmed during discovery.",
+    question: "Is the consultation form connected to a live CRM or email server?",
+    answer:
+      "No. Submitting the form generates a structured consultation brief locally in your browser so you can inspect and copy it without transmitting financial details.",
   },
   {
-    q: "How do I transition from an existing bookkeeper or spreadsheet?",
-    a: "We start with a read-only diagnostic checklist, preserve prior-year closed periods, and run one parallel reconciliation month so nothing falls through the cracks.",
+    question: "Should I enter real bank numbers or sensitive financial records?",
+    answer:
+      "Never. Use only high-level estimates (such as monthly transaction range or team size) when testing the brief builder.",
   },
   {
-    q: "Does submitting the consultation form send my financial data?",
-    a: "No. This concept site has no backend connected and asks for zero sensitive account numbers or tax IDs. It generates a copyable local brief only.",
+    question: "Who is the editorial design system built for?",
+    answer:
+      "The typography, navy-and-off-white palette, and restrained layout are crafted for advisory, accounting, and bookkeeping practices seeking quiet credibility.",
   },
 ];
